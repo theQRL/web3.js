@@ -29,6 +29,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- Report a browser's network error (a refused connection, a failed DNS lookup, a CORS block) as an `InvalidConnectionError` instead of `REQUEST REJECTED`. Browsers reject `fetch` with a bare `TypeError` both for a network error and for a request they refuse to send, so the provider now runs native fetch's own request checks (it constructs the WHATWG `Request`) before sending: a refusal still surfaces as `REQUEST REJECTED`, before any deadline is armed, and every later `TypeError` is a transport failure.
 - Prefer native fetch when available and map truncated bodies and refused redirects to typed transport errors (P5-TR-4).
 - Cancel unread response streams and abort the HTTP transport when rejecting oversized responses, including those rejected by `Content-Length`.
 - Abort the HTTP transport on request timeouts and caller cancellations after headers arrive, preserving caller cancellation reasons and cleaning up abort listeners.
