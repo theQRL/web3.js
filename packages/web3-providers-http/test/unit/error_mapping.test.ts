@@ -266,41 +266,94 @@ describe('HttpProvider - error mapping and request hygiene', () => {
 			);
 		});
 
+		it('reports a header value native fetch refuses as a refused request, before sending it (P4-L-23)', async () => {
+			const provider = new HttpProvider(secretUrl, {
+				providerOptions: { headers: { 'X-Api-Key': 'secret-key\r\nx' } },
+			});
+
+			const error = (await provider.request(payload).catch((e: unknown) => e)) as Error;
+			expect(mockFetch).not.toHaveBeenCalled();
+			expect(error).toBeInstanceOf(ProviderError);
+			expect(error).not.toBeInstanceOf(ConnectionError);
+			expect(error.message).toContain('REQUEST REJECTED');
+			expect(error.message).toContain('127.0.0.1:1');
+			expect(error.message).toContain('providerOptions.headers');
+			expect(error.message).not.toContain('secret-key');
+			expect(error.message).not.toContain('API-KEY');
+			expect(JSON.stringify((error as ProviderError).toJSON())).not.toContain('secret-key');
+		});
+
 		it.each([
-			[
-				'an invalid header value',
-				new TypeError("Headers.append: 'secret-key\\r\\nx' is an invalid header value."),
-				'secret-key',
-			],
-			[
-				'a URL with credentials',
-				new TypeError(
-					`Request cannot be constructed from a URL that includes credentials: ${credentialedUrl}`,
-				),
-				'hunter2',
-			],
-			[
-				'node-fetch rejecting a header value',
-				new TypeError('secret-key\\r\\nx is not a legal HTTP header value'),
-				'secret-key',
-			],
+			['Chromium', 'Failed to fetch'],
+			['Firefox', 'NetworkError when attempting to fetch resource.'],
+			['Safari', 'Load failed'],
 		])(
-			'reports a TypeError for %s as a refused request, not as a connection failure (P4-L-23)',
-			async (_label, thrown, secret) => {
-				mockFetch.mockRejectedValueOnce(thrown);
+			"reports %s's network error for a request that passed fetch's checks as a connection failure",
+			async (_engine, message) => {
+				mockFetch.mockRejectedValueOnce(new TypeError(message));
 				const provider = new HttpProvider(secretUrl);
 
 				const error = (await provider.request(payload).catch((e: unknown) => e)) as Error;
-				expect(error).toBeInstanceOf(ProviderError);
-				expect(error).not.toBeInstanceOf(ConnectionError);
-				expect(error.message).toContain('REQUEST REJECTED');
-				expect(error.message).toContain('127.0.0.1:1');
-				expect(error.message).toContain('providerOptions.headers');
-				expect(error.message).not.toContain(secret);
+				expect(mockFetch).toHaveBeenCalledTimes(1);
+				expect(error).toBeInstanceOf(InvalidConnectionError);
+				expect(error.message).toBe(
+					"CONNECTION ERROR: Couldn't connect to node 127.0.0.1:1. Reason: TypeError",
+				);
+				expect(error.message).not.toContain('REQUEST REJECTED');
 				expect(error.message).not.toContain('API-KEY');
-				expect(JSON.stringify((error as ProviderError).toJSON())).not.toContain(secret);
 			},
 		);
+
+		describe('in a runtime without WHATWG Request', () => {
+			const nativeRequest = globalThis.Request;
+			beforeEach(() => {
+				// @ts-expect-error -- removed to model a runtime that has no Request
+				delete globalThis.Request;
+			});
+			afterEach(() => {
+				globalThis.Request = nativeRequest;
+			});
+
+			it.each([
+				[
+					'an invalid header value',
+					new TypeError(
+						"Headers.append: 'secret-key\\r\\nx' is an invalid header value.",
+					),
+					'secret-key',
+				],
+				[
+					'a URL with credentials',
+					new TypeError(
+						`Request cannot be constructed from a URL that includes credentials: ${credentialedUrl}`,
+					),
+					'hunter2',
+				],
+				[
+					'node-fetch rejecting a header value',
+					new TypeError('secret-key\\r\\nx is not a legal HTTP header value'),
+					'secret-key',
+				],
+			])(
+				'reports a TypeError for %s as a refused request, not as a connection failure (P4-L-23)',
+				async (_label, thrown, secret) => {
+					mockFetch.mockRejectedValueOnce(thrown);
+					const provider = new HttpProvider(secretUrl);
+
+					const error = (await provider
+						.request(payload)
+						.catch((e: unknown) => e)) as Error;
+					expect(error).toBeInstanceOf(ProviderError);
+					expect(error).not.toBeInstanceOf(ConnectionError);
+					expect(error.message).toContain('REQUEST REJECTED');
+					expect(error.message).toContain('127.0.0.1:1');
+					expect(error.message).toContain('providerOptions.headers');
+					expect(error.message).not.toContain(secret);
+					expect(error.message).not.toContain('API-KEY');
+					expect(JSON.stringify((error as ProviderError).toJSON())).not.toContain(secret);
+				},
+			);
+		});
 
 		it('still treats a TypeError with a cause as a transport failure (P4-L-23)', async () => {
 			mockFetch.mockRejectedValueOnce(

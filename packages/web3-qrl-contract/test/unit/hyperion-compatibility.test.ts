@@ -54,9 +54,14 @@ describe('Hyperion external function contract methods', () => {
 		const call = contract.methods.echo(pointer, 7, 'hello').encodeABI();
 		expect(call.slice(10)).toBe(compilerCase.encoded.slice(2));
 		expect(() => contract.methods.echo(`0x${'00'.repeat(24)}`, 7, 'hello')).toThrow();
-		expect(() =>
-			contract.methods.echo(pointer, (BigInt(1) << BigInt(512)) - BigInt(1), 'hello'),
-		).not.toThrow();
+		const maxCall = contract.methods
+			.echo(pointer, (BigInt(1) << BigInt(512)) - BigInt(1), 'hello')
+			.encodeABI();
+		// The 68-byte function value fills the first two words; the integer is the third.
+		const words = compilerCase.encoded.slice(2);
+		expect(maxCall.slice(10)).toBe(
+			`${words.slice(0, 256)}${'ff'.repeat(64)}${words.slice(384)}`,
+		);
 		expect(() => contract.methods.echo(pointer, BigInt(1) << BigInt(512), 'hello')).toThrow();
 	});
 

@@ -79,10 +79,14 @@ const isAsyncIterable = (body: unknown): body is AsyncIterable<unknown> =>
 const TRANSPORT_ERROR_NAMES = new Set(['FetchError', 'AbortError']);
 
 /**
- * Whether a `TypeError` thrown by `fetch` reports a transport failure. Undici (Node's `fetch`)
- * does so with the message `fetch failed` and the network error as `cause`. Any other
- * `TypeError` means `fetch` refused the request itself, before anything was sent: an invalid
- * header name or value, or credentials in the URL, which WHATWG `fetch` rejects (P4-L-23).
+ * Whether a `TypeError` thrown by `fetch` reports a transport failure, judged by its shape
+ * alone. Undici (Node's `fetch`) reports one with the message `fetch failed` and the network
+ * error as `cause`. Browsers give a network error no `cause` and an engine-specific message
+ * ("Failed to fetch", "NetworkError when attempting to fetch resource.", "Load failed"), so
+ * the shape cannot separate it from a request `fetch` refused before sending it (an invalid
+ * header name or value, credentials in the URL: P4-L-23). Where the runtime has WHATWG
+ * `Request`, `checkRequest` settles that before `fetch` is called; this is the fallback for a
+ * runtime without it, where any other `TypeError` is taken as a refused request.
  */
 const isTransportTypeError = (error: unknown): boolean => {
 	const { message, cause } = (error ?? {}) as { message?: unknown; cause?: unknown };
@@ -271,6 +275,43 @@ export default class HttpProvider<
 			}
 		}
 		return new HttpStatusError(response.status, response.statusText, retryAfter, innerError);
+	}
+
+	/**
+	 * The error for a request `fetch` refused before sending it. The refusal's own message
+	 * quotes the offending header value or the URL, credentials included, so it is not echoed
+	 * (P4-L-23).
+	 */
+	private requestRejectedError(): ProviderError {
+		return new ProviderError(
+			`REQUEST REJECTED: fetch refused the request to ${this.endpoint} before sending it (TypeError). Check the header names and values in providerOptions.headers, and move credentials from the URL into an authorization header: a WHATWG fetch rejects a URL that carries them.`,
+		);
+	}
+
+	/**
+	 * Runs native `fetch`'s own checks on a request before it is sent, and says whether they
+	 * ran. `fetch(url, init)` first constructs a WHATWG `Request` from its arguments, and that
+	 * construction is where every refusal happens (an invalid header name or value, credentials
+	 * in the URL, an option it does not accept); once it succeeds, `fetch` rejects only with a
+	 * network error. Building the same `Request` here therefore tells a refused request from a
+	 * network error with no reliance on the message, which browsers word differently and give
+	 * no `cause`. The checks run only when the native `fetch` is the one that will send: the
+	 * `cross-fetch` ponyfill has checks and errors of its own.
+	 */
+	private checkRequest(init: RequestInit): boolean {
+		if (typeof globalThis.fetch !== 'function' || typeof globalThis.Request !== 'function') {
+			return false;
+		}
+		try {
+			// eslint-disable-next-line no-new -- constructed only for its validation
+			new globalThis.Request(this.clientUrl, init);
+		} catch (error) {
+			if ((error as { name?: unknown } | undefined)?.name === 'TypeError') {
+				throw this.requestRejectedError();
+			}
+			throw error;
+		}
+		return true;
 	}
 
 	/**
@@ -606,6 +647,20 @@ export default class HttpProvider<
 		// nothing behind.
 		const body = serializePayload(payload);
 		const headers = this.buildHeaders(requestHeaders);
+		const fetchOptions: RequestInit = {
+			...fetchInit,
+			// A JSON-RPC endpoint has no legitimate reason to redirect. Following one would
+			// re-send the request body and every custom header (API keys included) to
+			// whatever host the endpoint names, so redirects are refused unless the caller
+			// opts in explicitly through `providerOptions.redirect`.
+			redirect: redirect ?? 'error',
+			method: 'POST',
+			headers,
+			body,
+		};
+		// Checked before any deadline is armed, like the payload: a refused request leaves
+		// nothing behind.
+		const requestChecked = this.checkRequest(fetchOptions);
 
 		// Layer 1 bounds the whole request and folds in the caller's cancellation.
 		const requestComposition = composeAbortSignal({
@@ -639,15 +694,7 @@ export default class HttpProvider<
 			// ponyfill for runtimes without a native implementation.
 			const fetchRequest = globalThis.fetch ?? fetch;
 			const response = await fetchRequest(this.clientUrl, {
-				...fetchInit,
-				// A JSON-RPC endpoint has no legitimate reason to redirect. Following one would
-				// re-send the request body and every custom header (API keys included) to
-				// whatever host the endpoint names, so redirects are refused unless the caller
-				// opts in explicitly through `providerOptions.redirect`.
-				redirect: redirect ?? 'error',
-				method: 'POST',
-				headers,
-				body,
+				...fetchOptions,
 				signal: fetchController.signal,
 			});
 
@@ -683,12 +730,13 @@ export default class HttpProvider<
 			// Anything the transport threw embeds the full URL in its message (L-48).
 			const errorName = (error as { name?: unknown } | undefined)?.name;
 			if (errorName === 'TypeError') {
-				if (isTransportTypeError(error)) throw this.wrapTransportError(error);
-				// `fetch` refused the request itself. Its message quotes the offending header
-				// value or the URL, credentials included, so it is not echoed (P4-L-23).
-				throw new ProviderError(
-					`REQUEST REJECTED: fetch refused the request to ${this.endpoint} before sending it (TypeError). Check the header names and values in providerOptions.headers, and move credentials from the URL into an authorization header: a WHATWG fetch rejects a URL that carries them.`,
-				);
+				// A request that passed `checkRequest` was not refused: its `TypeError` is a
+				// network error, which is all a browser reports for a refused connection, a
+				// failed DNS lookup, a CORS block or a refused redirect.
+				if (requestChecked || isTransportTypeError(error)) {
+					throw this.wrapTransportError(error);
+				}
+				throw this.requestRejectedError();
 			}
 			if (typeof errorName === 'string' && TRANSPORT_ERROR_NAMES.has(errorName)) {
 				throw this.wrapTransportError(error);
