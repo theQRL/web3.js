@@ -303,7 +303,7 @@ export default class HttpProvider<
 			return false;
 		}
 		try {
-			// eslint-disable-next-line no-new -- constructed only for its validation
+			// Constructed only for its validation.
 			new globalThis.Request(this.clientUrl, init);
 		} catch (error) {
 			if ((error as { name?: unknown } | undefined)?.name === 'TypeError') {
