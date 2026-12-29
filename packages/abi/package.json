@@ -51,19 +51,19 @@
 		"@ethersproject/constants": "5.8.0",
 		"@ethersproject/logger": "5.8.0",
 		"@ethersproject/properties": "5.8.0",
-		"@theqrl/qrl-cryptography": "0.3.3",
+		"@theqrl/qrl-cryptography": "0.3.5",
 		"@theqrl/web3-utils": "workspace:^"
 	},
 	"devDependencies": {
 		"@theqrl/eslint-config-base-web3": "workspace:^",
 		"@types/jest": "30.0.0",
-		"@typescript-eslint/eslint-plugin": "8.75.0",
-		"@typescript-eslint/parser": "8.75.0",
+		"@typescript-eslint/eslint-plugin": "8.76.0",
+		"@typescript-eslint/parser": "8.76.0",
 		"eslint": "10.17.0",
 		"eslint-config-prettier": "10.2.0",
 		"jest": "30.5.2",
 		"jest-extended": "7.0.0",
-		"prettier": "3.10.2",
+		"prettier": "3.10.3",
 		"ts-jest": "29.4.15",
 		"typescript": "6.0.3"
 	},
