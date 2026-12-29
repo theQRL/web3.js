@@ -10,14 +10,16 @@
 #
 #   CVE-0000-00000  # unreachable: <reason>; revisit by 2026-01-31
 
-# braces 3.0.3 has no patched release for deeply nested glob patterns.
-# It is used only by development tooling (Jest, webpack/Docusaurus, file
-# watchers and semantic-release). Glob patterns come from repository/tool
-# configuration; filenames, request paths and commit text are match subjects,
-# not patterns. The WebSocket integration proxy does not configure a glob
-# path filter. No shipped Web3 runtime dependency exposes braces to RPC input.
-# Upstream: https://github.com/micromatch/braces/issues/70
-# Remove this exception when a fix ships or the pattern input boundary changes.
-# Re-assessed 2026-10-23: braces 3.0.3 (2024-05-21) is still the latest release and no
-# fixed version exists; the exposure is unchanged (tooling-only, trusted glob patterns).
-CVE-2026-93687  # unreachable: tooling-only, trusted glob patterns; revisit by 2027-01-29
+# Docusaurus' static docs build brings in domutils 2/3 through html-webpack-plugin,
+# svgo and its pinned Cheerio release. No Web3 runtime package includes them.
+# The feed parser vulnerable to nested items is not used by the docs build;
+# selector inputs come from repository-owned docs and build configuration.
+# The fix is domutils 4.1+, an ESM-only major that the current parents do not
+# accept. Revisit when Docusaurus updates those parents.
+CVE-2026-145164  # unreachable: no untrusted feed input in static docs tooling; revisit by 2027-01-29
+CVE-2026-145165  # unreachable: no untrusted HTML selectors in static docs tooling; revisit by 2027-01-29
+
+# parse5 7 enters through Docusaurus' MDX/rehype and pinned Cheerio paths.
+# Both parse repository-owned static docs; no deployed service parses user HTML.
+# Its fix is parse5 8.1.1, outside these parents' accepted major ranges.
+CVE-2026-133245  # unreachable: no untrusted HTML input in static docs tooling; revisit by 2027-01-29
