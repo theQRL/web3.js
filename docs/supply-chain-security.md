@@ -153,6 +153,17 @@ date. A development-only vulnerability that can execute in CI, release
 packaging, docs generation, or local developer install/build paths is
 release-relevant even though it is not part of package runtime dependencies.
 
+The current Docusaurus graph contains `domutils` 2/3 and `parse5` 7. Trivy
+reports CVE-2026-145164, CVE-2026-145165 and CVE-2026-133245 for those
+versions. They are confined to the static documentation build: `domutils`
+arrives through the pinned Cheerio release and HTML/CSS build tools, while
+`parse5` parses repository-owned MDX/HTML. The feed parser is not used, and
+neither package receives remote HTML or feed input from Web3 users. The fixed
+major versions are outside the current parent packages' dependency ranges.
+`.trivyignore` records the three dated exceptions, due for review by
+2027-01-29. Remove them when the documentation toolchain accepts the fixes or
+if any input boundary changes.
+
 Dependabot and the Dependency Review workflow are review inputs alongside this
 gate, not substitutes for it.
 
