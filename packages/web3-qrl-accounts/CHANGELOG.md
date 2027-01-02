@@ -35,6 +35,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- **Breaking:** keys are derived from `SHAKE256(descriptor || seed, 32)`, as in go-qrllib 0.12.0, in place of `SHA-256(seed)` (`@theqrl/wallet.js` 7.0.1, `@theqrl/mldsa87` 2.2.2). `seedToAccount`, `create` and the wallet give a different public key and address for a seed than before, and `decrypt` rejects a keystore whose `address` was written under the earlier derivation with `KeyStoreMismatchError`.
 - **Breaking:** The `zond` hardfork gas table changes `depositroot` from 19,992 to 18,000 gas, adds `mldsa87Verify` at 125,000 gas, and raises `initialBaseFee` from 1 gwei to 100 gwei (`100000000000`).
 - **Breaking:** Transaction hashes and signing digests are Keccak-512, as in go-qrl. A transaction's `hash()` and `getMessageToSign()` return 64 bytes, `signTransaction` returns a 64-byte `messageHash` and `transactionHash`, and `hashMessage` and the `messageHash` of `sign` are `keccak512` of the `"\x19QRL Signed Message:\n"` envelope. Signatures over the earlier 32-byte digests do not verify.
 - **Breaking:** The `zond` hardfork gas table changes `modexpGquaddivisor` from 3 to 1: go-qrl prices the modexp precompile by EIP-7883, which has no divisor, since commit `6392e39`; earlier revisions, including release v0.3.3, divide by 3. The table adds `tstore` and `tload` at 100 gas (EIP-1153), `shake256` at 240 and `shake256Word` at 48 gas for the SHAKE256 precompile (`0x06`), and `xmssVerifyHash` at 96 gas for the XMSS verification precompile (`0x07`).

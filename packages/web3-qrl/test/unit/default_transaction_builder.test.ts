@@ -45,7 +45,7 @@ jest.mock('@theqrl/web3-net', () => ({
 }));
 
 describe('defaultTransactionBuilder', () => {
-	const expectedFrom = 'Q6E66597715136A50F44A01EcC6f15e6F611c13477413826bb6F94466f6165d4745d35CE0Da0c81d7d1e6eA928187d34281D493258Cd3Ec9beAd728851C6E0E51';
+	const expectedFrom = 'Q9F9E4E13911a09b36BD4cb31ffa4dD04d05BB5Fe72006453EFe16BC9EbaF8F440017C85C0A12C1d6B4595408c2004038e44C542eAFf66B2bAA038EB86C3C22e1';
 	const expectedNonce = '0x42';
 	const expectedGas = BigInt(21000);
 	const expectedGasLimit = expectedGas;

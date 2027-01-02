@@ -358,7 +358,7 @@ describe('accounts', () => {
 				const keystore = {
 					version: 1,
 					address:
-						'Q5f279a4668d52e544a5fdf0c6212236c693e7b760377adc0754066a409c30effd2472bf229ea506ea693c01386b8a2b73c22d7e375e20e1ce8d104dade60ff2a',
+						'Q9586e71ae13d0350197f14a20ed4a7ed07b9db34c4c487c97185c211fba772cfb0d95f1f807c6fd350b024d8582dc6e0e5743d00c58f35c1b4294688c92bf46b',
 					crypto: {
 						ciphertext:
 							'c42ac873cf649cf61970f0ec1b382d25495a77ed4865f1366cfa10b2560514b0b618ea6e2c83c1473baf619897c9495b8e97e4c16e0cc5c92c00d2c3f3940d2e40a460',
@@ -775,10 +775,10 @@ describe('accounts', () => {
 		const goSeed =
 			'0x010000cea755979937e2dc6137c0e51ba0d1eb2a44920cefffb1a860cf194ea7d23d694045fd2c8a72ec5aecf1e7e5bb591ff2';
 		const goAddress =
-			'QCfeC0cbeE560cbD6ed89580204AF71448f1fB8c577e60e9afC6E697019E2312cF3B24B98Eb763627a1C38c96ecd7E7c20BA9774cb6c0a810B78E8ea529ccdc40';
+			'Q79079E57C5D6A6f4cf9267Af092f5a9196dd8FB6894770f6291A3C79faA5d288504600fa8b2df897F8169F4793faE489a1BaFC2510858798E09937BddFf69052';
 		const goLightKeystore: KeyStore = {
 			address:
-				'Qcfec0cbee560cbd6ed89580204af71448f1fb8c577e60e9afc6e697019e2312cf3b24b98eb763627a1c38c96ecd7e7c20ba9774cb6c0a810b78e8ea529ccdc40',
+				'Q79079e57c5d6a6f4cf9267af092f5a9196dd8fb6894770f6291a3c79faa5d288504600fa8b2df897f8169f4793fae489a1bafc2510858798e09937bddff69052',
 			crypto: {
 				cipher: 'aes-256-gcm',
 				ciphertext:
@@ -798,7 +798,7 @@ describe('accounts', () => {
 		};
 		const goStandardKeystore: KeyStore = {
 			address:
-				'Qcfec0cbee560cbd6ed89580204af71448f1fb8c577e60e9afc6e697019e2312cf3b24b98eb763627a1c38c96ecd7e7c20ba9774cb6c0a810b78e8ea529ccdc40',
+				'Q79079e57c5d6a6f4cf9267af092f5a9196dd8fb6894770f6291a3c79faa5d288504600fa8b2df897f8169f4793fae489a1bafc2510858798e09937bddff69052',
 			crypto: {
 				cipher: 'aes-256-gcm',
 				ciphertext:
