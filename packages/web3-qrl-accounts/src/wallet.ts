@@ -112,13 +112,13 @@ export class Wallet<
 	 * web3.qrl.accounts.wallet.create(2)
 	 * > Wallet(2) [
 	 *   {
-	 *     address: 'QA467d314BBB1E36687FfC9B277d3E163787E59641390075162BDd080E28Ddf6Ca810e1eA17308d3bec9300f85dF4F3dE54C647b4f7F02e0c9821478ac20491A1',
+	 *     address: 'Qda17b2C1C41186E677394991D6734D602F9b1Cfd086Ce7eD332cFD15F380DccE9b4fB45977CDBbfD6aecA449bd2d7F238849b40c53DD80477043dEC647888172',
 	 *     signTransaction: [AsyncFunction (anonymous)],
 	 *     sign: [Function: sign],
 	 *     encrypt: [AsyncFunction: encrypt]
 	 *   },
 	 *   {
-	 *     address: 'Q50d1766d3113D213131A20d97CcC89190Ef68ea3e34F6E797A402c2E18119f718f05898f2F47100b37375795f56b6F16b7a1F358f833c49DC4dDD64c3FDdb052',
+	 *     address: 'Q2aE20cb0bc8c841722b067a438f151754d843d9afE5b8Cb836187011D998A89E643822Fd20271285EDD5a457e4be02e420F723945DF6f24b9A1021896eA2368E',
 	 *     signTransaction: [AsyncFunction (anonymous)],
 	 *     sign: [Function: sign],
 	 *     encrypt: [AsyncFunction: encrypt]
@@ -129,8 +129,8 @@ export class Wallet<
 	 *     decrypt: [Function: decryptWithContext]
 	 *   },
 	 *   _addressMap: Map(2) {
-	 *     'Qa467d314bbb1e36687ffc9b277d3e163787e59641390075162bdd080e28ddf6ca810e1ea17308d3bec9300f85df4f3de54c647b4f7f02e0c9821478ac20491a1' => 0,
-	 *     'Q50d1766d3113d213131a20d97ccc89190ef68ea3e34f6e797a402c2e18119f718f05898f2f47100b37375795f56b6f16b7a1f358f833c49dc4ddd64c3fddb052' => 1
+	 *     'Qda17b2c1c41186e677394991d6734d602f9b1cfd086ce7ed332cfd15f380dcce9b4fb45977cdbbfd6aeca449bd2d7f238849b40c53dd80477043dec647888172' => 0,
+	 *     'Q2ae20cb0bc8c841722b067a438f151754d843d9afe5b8cb836187011d998a89e643822fd20271285edd5a457e4be02e420f723945df6f24b9a1021896ea2368e' => 1
 	 *   },
 	 *   _defaultKeyName: 'web3js_wallet'
 	 * ]
@@ -159,7 +159,7 @@ export class Wallet<
 	 * web3.qrl.accounts.wallet.add('0x010000c902ea9bbf1dd51aaa2ee9bed126aba921f6a6afac9cf09a21f3d915b057bace6787a894a71d1d103992aca0a6a4250c');
 	 * > Wallet(1) [
 	 *   {
-	 *     address: 'Q68eD7F1481bb2CDA83A0A0D55F1f54c3a6eaef4e45c93D7925b42537c61057B7A0F42E1627beafC0A2DE9d1437183e49c47fA79274cc640D051adBaE9d9aDa12',
+	 *     address: 'Q00C9D5bf97f63945f1BbcD69FC72115FDBe0687F5eACB11d523EB17C72f5a8cB512A2da628b3Cb7128Bf9394a993f3BB733A9AF332a04BeA0395943B7aCA772a',
 	 *     signTransaction: [AsyncFunction (anonymous)],
 	 *     sign: [Function: sign],
 	 *     encrypt: [AsyncFunction: encrypt]
@@ -169,7 +169,7 @@ export class Wallet<
 	 *     seedToAccount: [Function: seedToAccountWithContext],
 	 *     decrypt: [Function: decryptWithContext]
 	 *   },
-	 *   _addressMap: Map(1) { 'Q68ed7f1481bb2cda83a0a0d55f1f54c3a6eaef4e45c93d7925b42537c61057b7a0f42e1627beafc0a2de9d1437183e49c47fa79274cc640d051adbae9d9ada12' => 0 },
+	 *   _addressMap: Map(1) { 'Q00c9d5bf97f63945f1bbcd69fc72115fdbe0687f5eacb11d523eb17c72f5a8cb512a2da628b3cb7128bf9394a993f3bb733a9af332a04bea0395943b7aca772a' => 0 },
 	 *   _defaultKeyName: 'web3js_wallet'
 	 * ]
 	 * ```
@@ -229,7 +229,7 @@ export class Wallet<
 	 * ```ts
 	 * web3.qrl.accounts.wallet.add('0x010000c902ea9bbf1dd51aaa2ee9bed126aba921f6a6afac9cf09a21f3d915b057bace6787a894a71d1d103992aca0a6a4250c');
 	 *
-	 * web3.qrl.accounts.wallet.remove('Q68eD7F1481bb2CDA83A0A0D55F1f54c3a6eaef4e45c93D7925b42537c61057B7A0F42E1627beafC0A2DE9d1437183e49c47fA79274cc640D051adBaE9d9aDa12');
+	 * web3.qrl.accounts.wallet.remove('Q00C9D5bf97f63945f1BbcD69FC72115FDBe0687F5eACB11d523EB17C72f5a8cB512A2da628b3Cb7128Bf9394a993f3BB733A9AF332a04BeA0395943B7aCA772a');
 	 * > true
 	 * web3.qrl.accounts.wallet
 	 * > Wallet(0) [
@@ -322,7 +322,7 @@ export class Wallet<
 	 *   {
 	 *     version: 1,
 	 *     id: '039e0135-b74c-4b6b-8be7-398a52a70030',
-	 *     address: 'Qcfec0cbee560cbd6ed89580204af71448f1fb8c577e60e9afc6e697019e2312cf3b24b98eb763627a1c38c96ecd7e7c20ba9774cb6c0a810b78e8ea529ccdc40',
+	 *     address: 'Q79079e57c5d6a6f4cf9267af092f5a9196dd8fb6894770f6291a3c79faa5d288504600fa8b2df897f8169f4793fae489a1bafc2510858798e09937bddff69052',
 	 *     crypto: {
 	 *       ciphertext: 'ef6a98e4915b6138affa96055bdbd6b2a0edcfe8a12fcaf6ae77853604d22c1f975323c36e57fea929cef736977a58274eab20b7355d536be9119dbdc7bc2108befdf5',
 	 *       cipherparams: { iv: 'f8eaaf8c815653b05091ec99' },
@@ -363,7 +363,7 @@ export class Wallet<
 	 *   {
 	 *     version: 1,
 	 *     id: '039e0135-b74c-4b6b-8be7-398a52a70030',
-	 *     address: 'Qcfec0cbee560cbd6ed89580204af71448f1fb8c577e60e9afc6e697019e2312cf3b24b98eb763627a1c38c96ecd7e7c20ba9774cb6c0a810b78e8ea529ccdc40',
+	 *     address: 'Q79079e57c5d6a6f4cf9267af092f5a9196dd8fb6894770f6291a3c79faa5d288504600fa8b2df897f8169f4793fae489a1bafc2510858798e09937bddff69052',
 	 *     crypto: {
 	 *       ciphertext: 'ef6a98e4915b6138affa96055bdbd6b2a0edcfe8a12fcaf6ae77853604d22c1f975323c36e57fea929cef736977a58274eab20b7355d536be9119dbdc7bc2108befdf5',
 	 *       cipherparams: { iv: 'f8eaaf8c815653b05091ec99' },
@@ -382,7 +382,7 @@ export class Wallet<
 	 * >
 	 * Wallet(1) [
 	 *   {
-	 *     address: 'QCfeC0cbeE560cbD6ed89580204AF71448f1fB8c577e60e9afC6E697019E2312cF3B24B98Eb763627a1C38c96ecd7E7c20BA9774cb6c0a810B78E8ea529ccdc40',
+	 *     address: 'Q79079E57C5D6A6f4cf9267Af092f5a9196dd8FB6894770f6291A3C79faA5d288504600fa8b2df897F8169F4793faE489a1BaFC2510858798E09937BddFf69052',
 	 *     signTransaction: [AsyncFunction (anonymous)],
 	 *     sign: [Function: sign],
 	 *     encrypt: [AsyncFunction: encrypt]
@@ -392,7 +392,7 @@ export class Wallet<
 	 *     seedToAccount: [Function: seedToAccountWithContext],
 	 *     decrypt: [Function: decryptWithContext]
 	 *   },
-	 *   _addressMap: Map(1) { 'Qcfec0cbee560cbd6ed89580204af71448f1fb8c577e60e9afc6e697019e2312cf3b24b98eb763627a1c38c96ecd7e7c20ba9774cb6c0a810b78e8ea529ccdc40' => 0 },
+	 *   _addressMap: Map(1) { 'Q79079e57c5d6a6f4cf9267af092f5a9196dd8fb6894770f6291a3c79faa5d288504600fa8b2df897f8169f4793fae489a1bafc2510858798e09937bddff69052' => 0 },
 	 *   _defaultKeyName: 'web3js_wallet'
 	 * ]
 	 * ```
@@ -466,7 +466,7 @@ export class Wallet<
 	 * web3.qrl.accounts.wallet.load('test#!$');
 	 * > Wallet(1) [
 	 *   {
-	 *     address: 'QCfeC0cbeE560cbD6ed89580204AF71448f1fB8c577e60e9afC6E697019E2312cF3B24B98Eb763627a1C38c96ecd7E7c20BA9774cb6c0a810B78E8ea529ccdc40',
+	 *     address: 'Q79079E57C5D6A6f4cf9267Af092f5a9196dd8FB6894770f6291A3C79faA5d288504600fa8b2df897F8169F4793faE489a1BaFC2510858798E09937BddFf69052',
 	 *     signTransaction: [AsyncFunction (anonymous)],
 	 *     sign: [Function: sign],
 	 *     encrypt: [AsyncFunction: encrypt]
@@ -476,7 +476,7 @@ export class Wallet<
 	 *     seedToAccount: [Function: seedToAccountWithContext],
 	 *     decrypt: [Function: decryptWithContext]
 	 *   },
-	 *   _addressMap: Map(1) { 'Qcfec0cbee560cbd6ed89580204af71448f1fb8c577e60e9afc6e697019e2312cf3b24b98eb763627a1c38c96ecd7e7c20ba9774cb6c0a810b78e8ea529ccdc40' => 0 },
+	 *   _addressMap: Map(1) { 'Q79079e57c5d6a6f4cf9267af092f5a9196dd8fb6894770f6291a3c79faa5d288504600fa8b2df897f8169f4793fae489a1bafc2510858798e09937bddff69052' => 0 },
 	 *   _defaultKeyName: 'web3js_wallet'
 	 * ]
 	 * ```

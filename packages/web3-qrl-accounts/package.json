@@ -65,9 +65,9 @@
 	},
 	"dependencies": {
 		"@ethereumjs/rlp": "10.2.0",
-		"@theqrl/mldsa87": "2.2.1",
+		"@theqrl/mldsa87": "2.2.2",
 		"@theqrl/qrl-cryptography": "0.3.5",
-		"@theqrl/wallet.js": "6.4.0",
+		"@theqrl/wallet.js": "7.0.1",
 		"@theqrl/web3-errors": "workspace:^",
 		"@theqrl/web3-types": "workspace:^",
 		"@theqrl/web3-utils": "workspace:^",

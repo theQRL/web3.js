@@ -303,7 +303,7 @@ export const signTransaction = async (
  * @returns The QRL address used to sign this transaction
  * ```ts
  * recoverTransaction('0x02f9…'); // a signed type-2 QRL transaction, see signTransaction
- * > "QA467d314BBB1E36687FfC9B277d3E163787E59641390075162BDd080E28Ddf6Ca810e1eA17308d3bec9300f85dF4F3dE54C647b4f7F02e0c9821478ac20491A1"
+ * > "Qda17b2C1C41186E677394991D6734D602F9b1Cfd086Ce7eD332cFD15F380DccE9b4fB45977CDBbfD6aecA449bd2d7F238849b40c53DD80477043dEC647888172"
  * ```
  */
 export const recoverTransaction = (rawTransaction: HexString): Address => {
@@ -375,7 +375,7 @@ export type EncryptOptions = Omit<CipherOptions, 'iv'>;
  * {
  *   version: 1,
  *   id: '039e0135-b74c-4b6b-8be7-398a52a70030',
- *   address: 'Qcfec0cbee560cbd6ed89580204af71448f1fb8c577e60e9afc6e697019e2312cf3b24b98eb763627a1c38c96ecd7e7c20ba9774cb6c0a810b78e8ea529ccdc40',
+ *   address: 'Q79079e57c5d6a6f4cf9267af092f5a9196dd8fb6894770f6291a3c79faa5d288504600fa8b2df897f8169f4793fae489a1bafc2510858798e09937bddff69052',
  *   crypto: {
  *     ciphertext: 'ef6a98e4915b6138affa96055bdbd6b2a0edcfe8a12fcaf6ae77853604d22c1f975323c36e57fea929cef736977a58274eab20b7355d536be9119dbdc7bc2108befdf5',
  *     cipherparams: { iv: 'f8eaaf8c815653b05091ec99' },
@@ -489,7 +489,7 @@ export const encrypt = async (
  * seedToAccount("0x010000cea755979937e2dc6137c0e51ba0d1eb2a44920cefffb1a860cf194ea7d23d694045fd2c8a72ec5aecf1e7e5bb591ff2");
  * >
  * {
- *   address: 'QCfeC0cbeE560cbD6ed89580204AF71448f1fB8c577e60e9afC6E697019E2312cF3B24B98Eb763627a1C38c96ecd7E7c20BA9774cb6c0a810B78E8ea529ccdc40',
+ *   address: 'Q79079E57C5D6A6f4cf9267Af092f5a9196dd8FB6894770f6291A3C79faA5d288504600fa8b2df897F8169F4793faE489a1BaFC2510858798E09937BddFf69052',
  *   signTransaction: [Function: signTransaction],
  *   sign: [Function: sign],
  *   encrypt: [AsyncFunction: encrypt]
@@ -546,7 +546,7 @@ export const seedToAccount = (seed: Bytes): Web3Account => {
  * ```ts
  * web3.qrl.accounts.create();
  * {
- * address: 'QCfeC0cbeE560cbD6ed89580204AF71448f1fB8c577e60e9afC6E697019E2312cF3B24B98Eb763627a1C38c96ecd7E7c20BA9774cb6c0a810B78E8ea529ccdc40',
+ * address: 'Q79079E57C5D6A6f4cf9267Af092f5a9196dd8FB6894770f6291A3C79faA5d288504600fa8b2df897F8169F4793faE489a1BaFC2510858798E09937BddFf69052',
  * signTransaction: [Function: signTransaction],
  * sign: [Function: sign],
  * encrypt: [AsyncFunction: encrypt]
@@ -591,7 +591,7 @@ export const create = (): Web3Account => {
  * decrypt({
  *   version: 1,
  *   id: '039e0135-b74c-4b6b-8be7-398a52a70030',
- *   address: 'Qcfec0cbee560cbd6ed89580204af71448f1fb8c577e60e9afc6e697019e2312cf3b24b98eb763627a1c38c96ecd7e7c20ba9774cb6c0a810b78e8ea529ccdc40',
+ *   address: 'Q79079e57c5d6a6f4cf9267af092f5a9196dd8fb6894770f6291a3c79faa5d288504600fa8b2df897f8169f4793fae489a1bafc2510858798e09937bddff69052',
  *   crypto: {
  *     ciphertext: 'ef6a98e4915b6138affa96055bdbd6b2a0edcfe8a12fcaf6ae77853604d22c1f975323c36e57fea929cef736977a58274eab20b7355d536be9119dbdc7bc2108befdf5',
  *     cipherparams: { iv: 'f8eaaf8c815653b05091ec99' },
@@ -608,7 +608,7 @@ export const create = (): Web3Account => {
  * }, '123').then((res) => console.log(util.inspect(res, { depth: null })));
  * >
  * {
- *   address: 'QCfeC0cbeE560cbD6ed89580204AF71448f1fB8c577e60e9afC6E697019E2312cF3B24B98Eb763627a1C38c96ecd7E7c20BA9774cb6c0a810B78E8ea529ccdc40',
+ *   address: 'Q79079E57C5D6A6f4cf9267Af092f5a9196dd8FB6894770f6291A3C79faA5d288504600fa8b2df897F8169F4793faE489a1BaFC2510858798E09937BddFf69052',
  *   signTransaction: [Function: signTransaction],
  *   sign: [Function: sign],
  *   encrypt: [AsyncFunction: encrypt]

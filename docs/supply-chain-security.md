@@ -164,6 +164,15 @@ major versions are outside the current parent packages' dependency ranges.
 2027-01-29. Remove them when the documentation toolchain accepts the fixes or
 if any input boundary changes.
 
+The same graph contains `html-minifier-terser` 6 and 7, through Docusaurus'
+bundler and `html-webpack-plugin`. Trivy reports CVE-2026-162103 and
+CVE-2026-162110 for them. They minify the pages of the static documentation
+build, which are generated from repository-owned docs and build configuration,
+and no Web3 runtime package includes them. No release of
+`html-minifier-terser` fixes either advisory. `.trivyignore` records the two
+dated exceptions, due for review by 2027-01-29. Remove them when a fixed
+release exists or Docusaurus changes minifier.
+
 Dependabot and the Dependency Review workflow are review inputs alongside this
 gate, not substitutes for it.
 
@@ -231,8 +240,8 @@ one once every dependent has released a compatible fixed version.
 | `svgo@>=3.0.0 <3.3.5` | `3.3.5` | Patched 3.x release for GHSA-2p49-hgcm-8545 and GHSA-w27v-7q3p-w38r (removeScripts executable links, high); quarantine-excluded for the security update. |
 | `shell-quote@<1.11.0` | `1.11.0` | CVE-2026-102422 command injection through a line terminator after a comment token (critical). |
 | `handlebars@<4.7.10` | `4.7.10` | CVE-2026-106445 / CVE-2026-106446 JavaScript injection (critical); release tooling via `conventional-changelog-writer` in the semantic-release commit analyzer and release-notes generator. |
-| `ws@>=7.0.0 <7.5.14` | `7.5.14` | CVE-2026-140009 memory exhaustion through unbounded automatic pong responses (high), plus the earlier memory-exhaustion DoS advisory, ws 7 line. |
-| `ws@>=8.0.0 <8.23.0` | `8.23.0` | CVE-2026-140009 memory exhaustion through unbounded automatic pong responses (high), plus the earlier memory-exhaustion DoS advisory, ws 8 line; the release `web3-core` and `web3-providers-ws` depend on directly. |
+| `ws@>=7.0.0 <7.5.16` | `7.5.16` | CVE-2026-162250 to CVE-2026-162253 frame-parsing and decompression DoS (high), plus the earlier CVE-2026-140009 and memory-exhaustion DoS advisories, ws 7 line. |
+| `ws@>=8.0.0 <8.23.4` | `8.23.4` | CVE-2026-162250 to CVE-2026-162253 frame-parsing and decompression DoS (high), plus the earlier CVE-2026-140009 and memory-exhaustion DoS advisories, ws 8 line; the release `web3-core` and `web3-providers-ws` depend on directly. |
 | `serialize-javascript` | `7.0.5` | Patched version for GHSA-5c6j-r48x-rmvq in the Docusaurus/webpack graph. |
 
 ### Development-tooling patch floors
@@ -258,8 +267,8 @@ they execute on developer and CI machines, so they are remediated the same way.
 | `launch-editor@<2.14.2` | `2.14.2` | CVE-2026-112942 command injection through an unvalidated file path (high); patch floor. |
 | `webpack-dev-server@<5.2.5` | `5.2.6` | Patch floor. |
 | `uuid@<11.1.1` | `11.1.1` | Patch floor. |
-| `js-yaml@>=3.0.0 <3.15.2` | `3.15.2` | GHSA-2883-xcg3-v3hh and GHSA-5p4m-2wfm-xmqj parsing DoS (high), js-yaml 3 line. |
-| `js-yaml@>=4.0.0 <4.3.2` | `4.3.2` | GHSA-2883-xcg3-v3hh and GHSA-5p4m-2wfm-xmqj parsing DoS (high), js-yaml 4 line. |
+| `js-yaml@>=3.0.0 <3.15.3` | `3.15.3` | CVE-2026-162278 uncontrolled resource consumption (high), plus the earlier GHSA-2883-xcg3-v3hh and GHSA-5p4m-2wfm-xmqj parsing DoS, js-yaml 3 line. |
+| `js-yaml@>=4.0.0 <4.3.3` | `4.3.3` | CVE-2026-162278 uncontrolled resource consumption (high), plus the earlier GHSA-2883-xcg3-v3hh and GHSA-5p4m-2wfm-xmqj parsing DoS, js-yaml 4 line. |
 | `nanoid@<3.3.18` | `3.3.18` | GHSA-2v37-7h3g-55p8 and GHSA-28wg-ghj8-5hjv DoS (high); via the Docusaurus/webpack graph. |
 | `compression@<1.8.2` | `1.8.2` | CVE-2026-87776 memory leak on prematurely closed responses (high). |
 | `follow-redirects@<1.16.2` | `1.16.2` | CVE-2026-116689 cross-realm `sensitiveHeaders` bypass (high), plus CVE-2026-111755 / CVE-2026-111756 cross-origin credential disclosure (high). |

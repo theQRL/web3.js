@@ -23,3 +23,12 @@ CVE-2026-145165  # unreachable: no untrusted HTML selectors in static docs tooli
 # Both parse repository-owned static docs; no deployed service parses user HTML.
 # Its fix is parse5 8.1.1, outside these parents' accepted major ranges.
 CVE-2026-133245  # unreachable: no untrusted HTML input in static docs tooling; revisit by 2027-01-29
+
+# html-minifier-terser 6 and 7 enter through Docusaurus' bundler and
+# html-webpack-plugin, which minify the pages of the static docs build. No Web3
+# runtime package includes them. The HTML they minify is generated from
+# repository-owned docs and build configuration. No release of
+# html-minifier-terser fixes these advisories (8.0.0 is affected). Revisit when
+# one does, or when Docusaurus changes minifier.
+CVE-2026-162103  # unreachable: no untrusted HTML or templates in static docs tooling; revisit by 2027-01-29
+CVE-2026-162110  # unreachable: no untrusted HTML input in static docs tooling; revisit by 2027-01-29

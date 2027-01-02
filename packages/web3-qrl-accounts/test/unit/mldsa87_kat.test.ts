@@ -61,7 +61,7 @@ describe('ML-DSA-87 known-answer tests', () => {
 				expect(wantChecksumAddress.toLowerCase()).toBe(wantAddress.toLowerCase());
 			});
 
-			// Proves: extendedSeed -> SHA256(seed) -> ML-DSA-87 KeyGen -> pk
+			// Proves: extendedSeed -> SHAKE256(descriptor || seed, 32) -> ML-DSA-87 KeyGen -> pk
 			// produces the public key that go-qrllib and wallet.js both produce.
 			it('derives the expected public key from the extended seed', () => {
 				const wallet = newMLDSA87WalletFromExtendedSeed(hex(extendedSeed));
